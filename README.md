@@ -34,6 +34,14 @@ Use **↑/↓** to move, **Space** to select or deselect each harness, and **Ent
 
 For scripts, pass `--agent claude-code --agent codex --agent pi --scope project`. Add `--dry-run` to see the target paths without writing. Pass `--install-pi-extension` to authorize the Pi dependency in a non-interactive terminal. The installer uses the [skills library](https://www.skills.sh/docs/cli) for the skill contents and writes the harness profiles separately.
 
+## Update
+
+Update the global installation using the installed skill name.
+
+```sh
+npx skills update subagent-driven --global
+```
+
 ## Use
 
 | Command | Effect |
