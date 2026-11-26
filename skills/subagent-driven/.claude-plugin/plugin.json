@@ -1,0 +1,7 @@
+{
+  "name": "subagent-driven",
+  "version": "0.2.0",
+  "description": "Strict orchestration and five specialized agent profiles.",
+  "author": { "name": "AleixRocal", "url": "https://github.com/AleixRocal" },
+  "defaultEnabled": true
+}

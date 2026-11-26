@@ -30,7 +30,7 @@ Every child executes its own assignment. It may use permitted tools appropriate 
 
 ## Model routing
 
-Use Claude Code’s `Agent` tool. Select the bundled agent by `subagent_type` when available. Its frontmatter provides the default model and effort. For Haiku research that requires reconciling evidence from multiple sources, pass `effort: medium` on the `Agent` call. Routine lookups use the researcher's default effort. The recommended main model is Sonnet, selected separately by the user. The skill never changes model settings.
+Use Claude Code’s `Agent` tool. Select the role by `subagent_type`. Prefer a standalone agent with the exact name in the table if it is available. For an installation from `skills add`, use the bundled plugin agent by adding the `subagent-driven:` prefix to the role name. For example, use `subagent-driven:subagent-driven-explorer` for the explorer. The agent frontmatter provides the default model and effort. For Haiku research that requires reconciling evidence from multiple sources, pass `effort: medium` on the `Agent` call. Routine lookups use the researcher's default effort. The recommended main model is Sonnet, selected separately by the user.
 
 | Role | Packaged `subagent_type` | Model | Effort | Assignment |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Use Claude Code’s `Agent` tool. Select the bundled agent by `subagent_type` wh
 | Escalated worker | `subagent-driven-worker` | `opus` | `high` | Fresh execution with a revised brief and explicit `model: opus` and `effort: high` |
 | Advisor | `subagent-driven-advisor` | `opus` | `high` | Read-only assessment of a consequential decision or failure |
 
-**Standalone fallback.** If a packaged role is unavailable, use `general-purpose` with the role and restrictions in the brief and set per-call `model` and `effort` from the routing table. Apply the `medium` research override when it fits. For non-worker roles, explicitly prohibit repo and external mutations, including shell or MCP writes. Restrict any reviewer commands to the verification rules below. Never assume built-in Explore selects Haiku. If `Agent`, the model selector or the requested model is unavailable and no compatible definition exists, report the affected lane as blocked and continue eligible work. Where the runtime reports a model substitution, disclose it and treat that model-specific lane as blocked unless the user accepts it. Never claim a model was verified from the requested alias alone.
+**Standalone fallback.** If both forms of the role are unavailable, use `general-purpose` with the role and restrictions in the brief and set per-call `model` and `effort` from the routing table. Apply the `medium` research override when it fits. For non-worker roles, explicitly prohibit repo and external mutations, including shell or MCP writes. Restrict any reviewer commands to the verification rules below. Never assume built-in Explore selects Haiku. If `Agent`, the model selector or the requested model is unavailable and no compatible definition exists, report the affected lane as blocked and continue eligible work. Where the runtime reports a model substitution, disclose it and treat that model-specific lane as blocked unless the user accepts it. Never claim a model was verified from the requested alias alone.
 
 ## Schedule by dependencies
 

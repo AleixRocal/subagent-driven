@@ -16,7 +16,9 @@ For a global Claude Code installation without selecting a target in the menu:
 npx skills add AleixRocal/subagent-driven --skill subagent-driven --agent claude-code --global
 ```
 
-Claude Code can run the skill with its built-in `general-purpose` agent. To install the named roles and configure one or more harnesses, use the interactive installer with Node.js 22.20 or later:
+On Claude Code versions that support skills-directory plugins, the same command also installs the five [bundled agents](skills/subagent-driven/agents/). Open a new session and run `/subagent-driven`. Claude Code loads the profiles from the skill directory as `subagent-driven:<role>`, so the `skills` CLI can report one installed skill. For project installations, accept Claude Code's workspace trust prompt. The skill can use `general-purpose` when plugins are unavailable.
+
+To configure multiple harnesses or install standalone role files into the harness's native agent directory, use the interactive installer with Node.js 22.20 or later:
 
 ```text
 npx --yes --package=git+https://github.com/AleixRocal/subagent-driven.git subagent-driven-install

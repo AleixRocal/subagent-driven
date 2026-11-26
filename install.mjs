@@ -182,7 +182,8 @@ async function main() {
     const staged = join(staging, '.agents', 'skills', name);
     const skillFiles = await filesUnder(staged);
     if (!skillFiles.includes('SKILL.md')) throw new Error('The skill staging directory is empty.');
-    const agentFiles = (await readdir(join(source, 'agents'))).filter((file) => /^subagent-driven-\w+\.md$/.test(file));
+    const bundledAgents = join(staged, 'agents');
+    const agentFiles = (await readdir(bundledAgents)).filter((file) => /^subagent-driven-\w+\.md$/.test(file));
     if (agentFiles.length !== 5) throw new Error('Expected five bundled agent definitions.');
     let kept = 0;
     for (const directory of new Set(selected.map(skillRoot))) {
@@ -207,7 +208,7 @@ async function main() {
     for (const host of selected) {
       const destination = profiles(host);
       for (const file of agentFiles) {
-        const content = await readFile(join(source, 'agents', file), 'utf8');
+        const content = await readFile(join(bundledAgents, file), 'utf8');
         const ext = host.id === 'codex' ? '.toml' : '.md';
         kept += Number(await installFile(join(destination, file.replace(/\.md$/, ext)),
           Buffer.from(makeProfile(content, host.id, false))) === 'kept');
