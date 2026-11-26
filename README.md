@@ -5,10 +5,12 @@ The main conversation plans, delegates, and reviews. Specialized subagents explo
 ## Install
 
 ```text
-npx skills add AleixRocal/subagent-driven --skill subagent-driven --agent claude-code --global
+npx skills add AleixRocal/subagent-driven
 ```
 
-The skill works with Claude Code’s built-in `general-purpose` agent. For the five named roles and their tool restrictions, also copy the Markdown files from [`agents/`](agents/) to `~/.claude/agents/`. For a project-only installation, drop `--global` and copy the agent files to the project’s `.claude/agents/`. Start a new Claude Code conversation after installing.
+Select Claude Code when the installer asks for an agent. Choose a global installation to use the skill in every project, or a project installation to use it only in the current directory.
+
+The skill works with Claude Code’s built-in `general-purpose` agent. For the five named roles and their tool restrictions, also copy the Markdown files from [`agents/`](agents/) to `~/.claude/agents/` for a global installation or `.claude/agents/` for a project installation. Start a new Claude Code conversation after installing.
 
 ## Use
 
