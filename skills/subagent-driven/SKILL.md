@@ -1,7 +1,7 @@
 ---
 name: subagent-driven
 description: >-
-  Run Claude Code in strict orchestration mode. The main conversation plans,
+  Run Claude Code, Codex or Pi in strict orchestration mode. The main conversation plans,
   delegates and reviews. Subagents explore, research, implement and verify.
   Use for direct requests such as “subagent driven”, “delega” or “orquestra”
   and for non-trivial multi-step coding, debugging and refactoring. Apply this
@@ -10,6 +10,8 @@ argument-hint: "[on | off | task <request>]"
 ---
 
 # Subagent-driven
+
+When running in Codex or Pi, read [host routing](references/hosts.md) before delegating. It defines the host's launch, stop and effort controls. Its routing replaces the Claude Code-specific tool names and model aliases below. The activation, assignment and review rules apply to all three hosts.
 
 ## Activation and stop
 

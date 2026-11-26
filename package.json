@@ -1,0 +1,11 @@
+{
+  "name": "subagent-driven-setup",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "subagent-driven-install": "./install.mjs" },
+  "files": ["install.mjs", "select.mjs", "agents", "skills"],
+  "engines": { "node": ">=22.20.0" },
+  "dependencies": { "skills": "1.9.0" },
+  "repository": "github:AleixRocal/subagent-driven"
+}

@@ -1,4 +1,4 @@
-# Subagent-driven for Claude Code
+# Subagent-driven
 
 The main conversation plans, delegates, and reviews. Specialized subagents explore, research, implement, and verify without delegating again. The skill coordinates changes to shared files, preserves existing edits, and checks results before reporting completion.
 
@@ -10,7 +10,27 @@ npx skills add AleixRocal/subagent-driven
 
 Select Claude Code when the installer asks for an agent. Choose a global installation to use the skill in every project, or a project installation to use it only in the current directory.
 
-The skill works with Claude Code’s built-in `general-purpose` agent. For the five named roles and their tool restrictions, also copy the Markdown files from [`agents/`](agents/) to `~/.claude/agents/` for a global installation or `.claude/agents/` for a project installation. Start a new Claude Code conversation after installing.
+For a global Claude Code installation without selecting a target in the menu:
+
+```text
+npx skills add AleixRocal/subagent-driven --skill subagent-driven --agent claude-code --global
+```
+
+Claude Code can run the skill with its built-in `general-purpose` agent. To install the named roles and configure one or more harnesses, use the interactive installer with Node.js 22.20 or later:
+
+```text
+npx --yes --package=git+https://github.com/AleixRocal/subagent-driven.git subagent-driven-install
+```
+
+Use **↑/↓** to move, **Space** to select or deselect each harness, and **Enter** to continue. The installer preselects the harnesses it detects and asks whether to install in the project or for your user. It preserves existing files. Start a new session in your selected harness after installing.
+
+| Harness | Configuration generated |
+| --- | --- |
+| Claude Code | Five Markdown agent profiles with Haiku, Sonnet, and Opus routing |
+| Codex | Native TOML agent profiles with reasoning effort and the configured model |
+| Pi | Markdown profiles with thinking levels and the configured provider model. If `pi-subagents` is absent, the installer asks before installing it |
+
+For scripts, pass `--agent claude-code,codex,pi --scope project`. Add `--dry-run` to see the target paths without writing. Pass `--install-pi-extension` to authorize the Pi dependency in a non-interactive terminal. The installer uses the [skills library](https://www.skills.sh/docs/cli) for the skill contents and writes the harness profiles separately.
 
 ## Use
 
@@ -29,4 +49,4 @@ The skill works with Claude Code’s built-in `general-purpose` agent. For the f
 | Advisor | Opus | `high` |
 | Escalated worker | Opus | `high` |
 
-The skill reads the current conversation’s permissions and uses the models available to that session. Caveman, Ponytail, RTK, and Graphify are optional. The packaged roles do not require custom MCP servers. See the [Claude Code subagent documentation](https://code.claude.com/docs/en/sub-agents) for supported models and effort controls.
+The model column applies to Claude Code. Codex and Pi use their configured models and providers. Caveman, Ponytail, RTK, and Graphify are optional. The packaged roles rely on each harness's existing permissions. See the [host routing guide](skills/subagent-driven/references/hosts.md) for Codex and Pi controls.
