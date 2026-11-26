@@ -30,7 +30,7 @@ Use **↑/↓** to move, **Space** to select or deselect each harness, and **Ent
 | Codex | Native TOML agent profiles with reasoning effort and the configured model |
 | Pi | Markdown profiles with thinking levels and the configured provider model. If `pi-subagents` is absent, the installer asks before installing it |
 
-For scripts, pass `--agent claude-code,codex,pi --scope project`. Add `--dry-run` to see the target paths without writing. Pass `--install-pi-extension` to authorize the Pi dependency in a non-interactive terminal. The installer uses the [skills library](https://www.skills.sh/docs/cli) for the skill contents and writes the harness profiles separately.
+For scripts, pass `--agent claude-code --agent codex --agent pi --scope project`. Add `--dry-run` to see the target paths without writing. Pass `--install-pi-extension` to authorize the Pi dependency in a non-interactive terminal. The installer uses the [skills library](https://www.skills.sh/docs/cli) for the skill contents and writes the harness profiles separately.
 
 ## Use
 
